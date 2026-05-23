@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\CaseAgnosticAttributes;
 
 class AuditLog extends Model
 {
+    use CaseAgnosticAttributes;
+
     protected $table = 'AUDIT_LOG';
     protected $primaryKey = 'ID_LOG';
     public $incrementing = true;

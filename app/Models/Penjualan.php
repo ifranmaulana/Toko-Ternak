@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\CaseAgnosticAttributes;
 
 class Penjualan extends Model
 {
+    use CaseAgnosticAttributes;
+
     protected $table = 'PENJUALAN';
     protected $primaryKey = 'ID_PENJUALAN';
     public $incrementing = false; // often generated manually or via procedure

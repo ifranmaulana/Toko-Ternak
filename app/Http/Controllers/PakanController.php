@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Pakan;
 use App\Models\Kategori;
+use App\Models\DetailPenjualan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -106,6 +107,13 @@ class PakanController extends Controller
     {
         try {
             $pakan = Pakan::findOrFail($id);
+
+            // Cek apakah pakan ini sudah pernah terjual dalam suatu transaksi
+            $hasTransactions = DetailPenjualan::where('ID_PAKAN', $id)->exists();
+            if ($hasTransactions) {
+                return redirect()->route('pakan.index')->with('error', 'Produk pakan tidak dapat dihapus karena sudah memiliki riwayat transaksi penjualan.');
+            }
+
             $pakan->delete();
             return redirect()->route('pakan.index')->with('success', 'Produk pakan berhasil dihapus.');
         } catch (\Exception $e) {
